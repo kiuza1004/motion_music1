@@ -245,17 +245,33 @@
 
     .panel {
       width: 100%;
-      max-width: 560px;
+      max-width: 650px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 18px 20px;
       box-shadow: 0 0 40px rgba(0, 245, 255, 0.14), inset 0 0 24px rgba(0, 245, 255, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      max-height: calc(100vh - 32px);
+      gap: 12px;
+      max-height: calc(100vh - 24px);
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 245, 255, 0.45) rgba(6, 10, 24, 0.6);
+    }
+
+    .panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .panel::-webkit-scrollbar-track {
+      background: rgba(6, 10, 24, 0.5);
+      border-radius: 999px;
+    }
+
+    .panel::-webkit-scrollbar-thumb {
+      background: rgba(0, 245, 255, 0.4);
+      border-radius: 999px;
     }
 
     .logo-wrap {
@@ -634,6 +650,194 @@
       color: var(--text);
     }
 
+    .cal-chip.pinch-on {
+      border-color: var(--lime);
+      background: rgba(170, 255, 0, 0.16);
+      color: var(--lime);
+      box-shadow: 0 0 12px rgba(170, 255, 0, 0.35);
+    }
+
+    /* Gesture Filter Toggle & Pinch Illustration Guide */
+    .gesture-bar {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(0, 245, 255, 0.06);
+      border: 1px solid rgba(0, 245, 255, 0.24);
+    }
+
+    .gesture-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gesture-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      border-radius: 9px;
+      padding: 2px;
+      background: rgba(5, 8, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(95deg, rgba(0, 245, 255, 0.28), rgba(170, 255, 0, 0.24));
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.25);
+    }
+
+    .pinch-guide-card {
+      margin-top: 8px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, rgba(8, 14, 34, 0.92), rgba(16, 10, 34, 0.88));
+      border: 1px solid rgba(170, 255, 0, 0.34);
+      box-shadow: inset 0 0 18px rgba(0, 245, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pinch-guide-card.dimmed {
+      opacity: 0.62;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .pinch-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pinch-guide-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-zoom-btn {
+      appearance: none;
+      border: 1px solid rgba(0, 245, 255, 0.45);
+      background: rgba(0, 245, 255, 0.1);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .guide-zoom-btn:hover {
+      background: rgba(0, 245, 255, 0.22);
+    }
+
+    .pinch-svg-wrap {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(4, 7, 18, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .pinch-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #inlinePinchSvgHost svg {
+      max-height: 168px;
+      margin: 0 auto;
+    }
+
+    .pinch-tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .pinch-tip-item {
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .pinch-tip-item strong {
+      color: var(--text);
+    }
+
+    .pinch-tip-item .accent-c { color: var(--cyan); font-weight: 800; }
+    .pinch-tip-item .accent-l { color: var(--lime); font-weight: 800; }
+
+    /* Pinch Guide Modal */
+    #pinchGuideModal {
+      z-index: 70;
+    }
+
+    .guide-detail-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .guide-detail-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .guide-detail-box h4 {
+      font-size: 13px;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .guide-detail-box.lime-box {
+      border-color: rgba(170, 255, 0, 0.3);
+    }
+
+    .guide-detail-box.lime-box h4 {
+      color: var(--lime);
+    }
+
     /* Result Screen */
     .result-rank-wrap {
       display: flex;
@@ -754,6 +958,9 @@
       .result-primary-stats {
         width: 100%;
       }
+      .pinch-tips-grid, .guide-detail-list {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -807,19 +1014,19 @@
           <span class="section-hint">터치 + 키보드(Q/E/A/D) 상시 동시 지원</span>
         </div>
         <div class="mode-grid" id="menuModeGrid">
-          <button class="mode-card selected" type="button" data-mode="motion">
+          <button class="mode-card selected" type="button" data-mode="ai">
             <div>
-              <span class="mode-badge">기본 · 초고속 60fps</span>
+              <span class="mode-badge">추천 · AI MediaPipe GPU</span>
+              <span class="mode-name">AI 손끝·핀치 추적</span>
+            </div>
+            <span class="mode-desc">그림자 무시 · 엄지+검지 집게 인식</span>
+          </button>
+          <button class="mode-card" type="button" data-mode="motion">
+            <div>
+              <span class="mode-badge">초고속 60fps</span>
               <span class="mode-name">움직임 감지</span>
             </div>
             <span class="mode-desc">160×120 픽셀 변화량 즉시 판정</span>
-          </button>
-          <button class="mode-card" type="button" data-mode="ai">
-            <div>
-              <span class="mode-badge">AI · MediaPipe GPU</span>
-              <span class="mode-name">AI 손끝 추적</span>
-            </div>
-            <span class="mode-desc">양손 검지(8)·손바닥(9) 커서 궤적</span>
           </button>
           <button class="mode-card" type="button" data-mode="touch">
             <div>
@@ -828,6 +1035,154 @@
             </div>
             <span class="mode-desc">화면 패드 직접 터치 및 키보드</span>
           </button>
+        </div>
+
+        <div class="gesture-bar" id="menuGestureBar">
+          <div class="gesture-bar-left">
+            <span class="gesture-label">AI 손모양 필터</span>
+            <div class="seg-toggle" data-gesture-group="menu">
+              <button class="seg-btn active" type="button" data-pinch="on">엄지+검지 집게 (핀치)</button>
+              <button class="seg-btn" type="button" data-pinch="off">자유 추적 (필터 끄기)</button>
+            </div>
+          </div>
+          <button id="btnOpenPinchGuide" class="guide-zoom-btn" type="button">🔍 자세 그림 크게 보기</button>
+        </div>
+
+        <div class="pinch-guide-card" id="menuPinchGuideCard">
+          <div class="pinch-guide-head">
+            <span class="pinch-guide-title">👌 엄지+검지 집게 (핀치) 자세 가이드 — 그림자·배경 100% 차단</span>
+          </div>
+          <div class="pinch-svg-wrap" id="inlinePinchSvgHost">
+            <svg viewBox="0 0 600 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="엄지+검지 집게(핀치) 자세 안내 그림">
+              <defs>
+                <linearGradient id="pgArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00f5ff" />
+                  <stop offset="100%" stop-color="#aaff00" />
+                </linearGradient>
+                <radialGradient id="pgGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop offset="35%" stop-color="#aaff00" stop-opacity="0.9" />
+                  <stop offset="70%" stop-color="#00f5ff" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#00f5ff" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="pgHandOff" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#283554" />
+                  <stop offset="100%" stop-color="#172038" />
+                </linearGradient>
+                <linearGradient id="pgHandOn" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1d3f5e" />
+                  <stop offset="100%" stop-color="#142342" />
+                </linearGradient>
+              </defs>
+
+              <!-- Background subtle grid -->
+              <rect x="0" y="0" width="600" height="228" fill="#060a18" />
+              <g stroke="rgba(0,245,255,0.06)" stroke-width="1">
+                <line x1="0" y1="57" x2="600" y2="57" /><line x1="0" y1="114" x2="600" y2="114" /><line x1="0" y1="171" x2="600" y2="171" />
+                <line x1="150" y1="0" x2="150" y2="228" /><line x1="300" y1="0" x2="300" y2="228" /><line x1="450" y1="0" x2="450" y2="228" />
+              </g>
+
+              <!-- LEFT PANEL: OPEN HAND (INACTIVE / OFF) -->
+              <rect x="10" y="10" width="256" height="208" rx="12" fill="rgba(16,22,44,0.72)" stroke="rgba(142,162,200,0.34)" stroke-width="1.2" />
+              <rect x="20" y="19" width="132" height="22" rx="11" fill="rgba(142,162,200,0.16)" stroke="rgba(142,162,200,0.45)" stroke-width="1" />
+              <text x="86" y="34" text-anchor="middle" fill="#cbd7ee" font-size="11" font-weight="800" font-family="sans-serif">① 대기 · 판정 OFF</text>
+
+              <!-- Open hand anatomical silhouette (middle/ring/pinky behind) -->
+              <g stroke="#5b6f99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                <!-- Pinky -->
+                <path d="M 192 142 C 206 118, 214 96, 219 78 C 221 71, 230 73, 228 82 C 224 102, 217 124, 204 150" fill="#161f36" />
+                <!-- Ring -->
+                <path d="M 176 132 C 188 102, 195 76, 200 58 C 202 50, 213 52, 211 61 C 206 84, 199 112, 189 140" fill="#19243d" />
+                <!-- Middle -->
+                <path d="M 157 126 C 166 92, 172 68, 176 49 C 178 41, 190 43, 188 53 C 184 76, 178 104, 170 134" fill="#1d2945" />
+              </g>
+
+              <!-- Main Palm + Open Index + Open Thumb -->
+              <path d="M 134 206 L 134 176 C 122 168, 108 158, 92 148 L 70 136 C 61 131, 66 119, 77 123 L 106 135 C 118 139, 126 135, 130 124 L 116 102 L 94 78 C 86 70, 96 60, 105 68 L 132 94 C 142 103, 148 114, 152 124 C 165 122, 184 128, 196 144 C 204 156, 202 174, 190 188 L 184 206 Z"
+                fill="url(#pgHandOff)" stroke="#8ea2c8" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Knuckle & palm crease detail lines -->
+              <path d="M 134 148 C 146 144, 160 146, 172 154" fill="none" stroke="rgba(142,162,200,0.38)" stroke-width="1.3" stroke-linecap="round" />
+              <line x1="112" y1="90" x2="120" y2="83" stroke="rgba(142,162,200,0.45)" stroke-width="1.3" stroke-linecap="round" />
+              <line x1="88" y1="138" x2="93" y2="129" stroke="rgba(142,162,200,0.45)" stroke-width="1.3" stroke-linecap="round" />
+
+              <!-- Gap caliper + Gray dashed cursor (OFF) -->
+              <line x1="94" y1="73" x2="71" y2="128" stroke="#9aaecc" stroke-width="1.8" stroke-dasharray="4 3" />
+              <circle cx="82" cy="100" r="15" fill="rgba(148,163,184,0.12)" stroke="#9aaecc" stroke-width="1.8" stroke-dasharray="4 3" />
+              <text x="53" y="104" text-anchor="end" fill="#9aaecc" font-size="10" font-weight="700" font-family="sans-serif">벌림</text>
+
+              <!-- Landmark dots #8 (Index tip) & #4 (Thumb tip) -->
+              <circle cx="95" cy="72" r="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+              <circle cx="71" cy="129" r="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+
+              <!-- Callout labels left -->
+              <text x="20" y="69" fill="#d9e4f5" font-size="10.5" font-weight="800" font-family="sans-serif">검지 끝(#8)</text>
+              <line x1="74" y1="67" x2="88" y2="71" stroke="#9aaecc" stroke-width="1.1" />
+              <text x="19" y="153" fill="#d9e4f5" font-size="10.5" font-weight="800" font-family="sans-serif">엄지 끝(#4)</text>
+              <line x1="65" y1="141" x2="69" y2="134" stroke="#9aaecc" stroke-width="1.1" />
+
+              <rect x="22" y="185" width="232" height="22" rx="11" fill="rgba(6,10,24,0.9)" stroke="rgba(142,162,200,0.32)" stroke-width="1" />
+              <text x="138" y="200" text-anchor="middle" fill="#cbd7ee" font-size="10.5" font-weight="700" font-family="sans-serif">회색 점선 커서 · 이동/조준 전용</text>
+
+              <!-- CENTER ARROW -->
+              <g transform="translate(273, 94)">
+                <path d="M 4 14 L 32 14 L 32 6 L 50 20 L 32 34 L 32 26 L 4 26 Z" fill="url(#pgArrowGrad)" />
+                <text x="27" y="50" text-anchor="middle" fill="#00f5ff" font-size="10.5" font-weight="800" font-family="sans-serif">손끝 맞대기</text>
+              </g>
+
+              <!-- RIGHT PANEL: PINCHED HAND (ACTIVE / HIT ON) -->
+              <rect x="334" y="10" width="256" height="208" rx="12" fill="rgba(8,22,42,0.84)" stroke="rgba(170,255,0,0.6)" stroke-width="1.5" />
+              <rect x="344" y="19" width="144" height="22" rx="11" fill="rgba(170,255,0,0.16)" stroke="rgba(170,255,0,0.7)" stroke-width="1" />
+              <text x="416" y="34" text-anchor="middle" fill="#aaff00" font-size="11" font-weight="900" font-family="sans-serif">② 핀치(집게) · 타격 ON</text>
+
+              <!-- Fanned Middle/Ring/Pinky behind the pinch -->
+              <g stroke="#28b8d6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                <!-- Pinky -->
+                <path d="M 526 144 C 542 120, 552 98, 558 80 C 561 72, 570 75, 568 84 C 563 105, 553 130, 538 154" fill="#112742" />
+                <!-- Ring -->
+                <path d="M 510 132 C 524 102, 533 76, 539 57 C 542 49, 552 52, 550 61 C 544 86, 534 114, 522 142" fill="#132e4f" />
+                <!-- Middle -->
+                <path d="M 490 124 C 502 90, 510 66, 515 48 C 518 40, 529 43, 526 53 C 521 76, 512 104, 502 134" fill="#17385e" />
+              </g>
+
+              <!-- Pinched Palm + Curved Index & Thumb forming unmistakable OK/Pinch O-loop -->
+              <path d="M 466 206 L 466 176 C 446 168, 425 154, 422 132 C 420 119, 425 109, 434 104 C 426 96, 426 80, 438 70 C 454 58, 476 68, 488 96 C 494 110, 498 122, 502 128 C 514 128, 528 136, 536 150 C 542 162, 538 178, 526 190 L 520 206 Z"
+                fill="url(#pgHandOn)" stroke="#00f5ff" stroke-width="2.1" stroke-linejoin="round" />
+
+              <!-- Hollow inner O-ring hole between thumb & index to make the pinch loop unmistakable -->
+              <path d="M 442 105 C 442 90, 454 82, 466 90 C 476 97, 478 118, 472 132 C 464 146, 444 142, 440 126 C 438 118, 439 111, 442 105 Z"
+                fill="#071124" stroke="#00f5ff" stroke-width="1.9" />
+
+              <!-- Glowing Neon Contact Point Burst where #4 and #8 touch -->
+              <circle cx="434" cy="104" r="28" fill="url(#pgGlow)" />
+              <circle cx="434" cy="104" r="14" fill="none" stroke="#aaff00" stroke-width="2.4" />
+              <circle cx="434" cy="104" r="6.5" fill="#ffffff" stroke="#00f5ff" stroke-width="2.5" />
+              <!-- Spark rays -->
+              <g stroke="#aaff00" stroke-width="2" stroke-linecap="round">
+                <line x1="434" y1="81" x2="434" y2="86" />
+                <line x1="434" y1="122" x2="434" y2="127" />
+                <line x1="411" y1="104" x2="416" y2="104" />
+                <line x1="417" y1="88" x2="421" y2="92" />
+                <line x1="417" y1="120" x2="421" y2="116" />
+              </g>
+
+              <!-- Callout labels right (clean spacing, zero glow overlap) -->
+              <text x="344" y="60" fill="#00f5ff" font-size="10.5" font-weight="800" font-family="sans-serif">검지(#8) + 엄지(#4)</text>
+              <text x="344" y="73" fill="#aaff00" font-size="10.5" font-weight="900" font-family="sans-serif">끝을 맞대기</text>
+              <line x1="398" y1="77" x2="422" y2="96" stroke="#aaff00" stroke-width="1.3" />
+
+              <text x="344" y="148" fill="#ffffff" font-size="10.5" font-weight="800" font-family="sans-serif">★ 네온 발광</text>
+              <text x="344" y="161" fill="#00f5ff" font-size="10" font-weight="700" font-family="sans-serif">커서 활성 + 궤적</text>
+              <line x1="396" y1="138" x2="422" y2="116" stroke="#00f5ff" stroke-width="1.2" />
+
+              <rect x="346" y="185" width="232" height="22" rx="11" fill="rgba(6,16,28,0.92)" stroke="rgba(170,255,0,0.45)" stroke-width="1" />
+              <text x="462" y="200" text-anchor="middle" fill="#aaff00" font-size="10.5" font-weight="800" font-family="sans-serif">그림자·빈 손바닥 무시 / 집게만 반응</text>
+            </svg>
+          </div>
+          <div class="pinch-tips-grid">
+            <div class="pinch-tip-item"><span class="accent-c">타격법 A (스치기):</span> 집게(핀치)를 쥔 채로 패드를 스치듯 지나가면 즉시 타격</div>
+            <div class="pinch-tip-item"><span class="accent-l">타격법 B (제자리 집기):</span> 패드 위에서 회색 커서로 조준 후 엄지·검지를 탁! 맞대면 타격</div>
+          </div>
         </div>
       </div>
 
@@ -881,6 +1236,7 @@
         <div class="cal-sub">4개 패드에 손을 휘둘러 게이지(%), 점등, 드럼 효과음을 확인하세요.</div>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
+        <button id="btnCalPinchGuide" class="btn btn-ghost btn-sm" type="button">👌 핀치 자세</button>
         <button id="btnCalToMenu" class="btn btn-ghost btn-sm" type="button">← 메뉴</button>
         <button id="btnCalPlay" class="btn btn-primary btn-sm" type="button">바로 시작 ▶</button>
       </div>
@@ -908,9 +1264,11 @@
       <div class="cal-actions">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button id="btnMetronome" class="btn btn-secondary btn-sm" type="button">♪ 메트로놈 비트 재생</button>
-          <button id="btnCalModeCycle" class="btn btn-ghost btn-sm" type="button">모드: 움직임 감지</button>
+          <button id="btnCalModeCycle" class="btn btn-ghost btn-sm" type="button">모드: AI 손끝·핀치 추적</button>
+          <button id="btnCalPinchToggle" class="btn btn-ghost btn-sm" type="button">핀치 필터: ON</button>
         </div>
         <div class="cal-meter-strip">
+          <span class="cal-chip" id="calPinchChip">핀치: 대기</span>
           <span class="cal-chip" id="calDeltaChip">타이밍 편차: --</span>
           <span class="cal-chip" id="calCamChip">카메라: 대기</span>
         </div>
@@ -932,19 +1290,19 @@
           <span class="section-hint">플레이 중 변경 가능</span>
         </div>
         <div class="mode-grid" id="pauseModeGrid">
+          <button class="mode-card" type="button" data-mode="ai">
+            <div>
+              <span class="mode-badge">AI GPU</span>
+              <span class="mode-name">AI 손끝·핀치</span>
+            </div>
+            <span class="mode-desc">HandLandmarker</span>
+          </button>
           <button class="mode-card" type="button" data-mode="motion">
             <div>
               <span class="mode-badge">60fps</span>
               <span class="mode-name">움직임 감지</span>
             </div>
             <span class="mode-desc">픽셀 차분</span>
-          </button>
-          <button class="mode-card" type="button" data-mode="ai">
-            <div>
-              <span class="mode-badge">AI GPU</span>
-              <span class="mode-name">AI 손끝 추적</span>
-            </div>
-            <span class="mode-desc">HandLandmarker</span>
           </button>
           <button class="mode-card" type="button" data-mode="touch">
             <div>
@@ -953,6 +1311,14 @@
             </div>
             <span class="mode-desc">직접 터치/키</span>
           </button>
+        </div>
+
+        <div class="gesture-bar" id="pauseGestureBar">
+          <span class="gesture-label">AI 손모양 필터</span>
+          <div class="seg-toggle" data-gesture-group="pause">
+            <button class="seg-btn active" type="button" data-pinch="on">엄지+검지 핀치 ON</button>
+            <button class="seg-btn" type="button" data-pinch="off">자유 추적</button>
+          </div>
         </div>
       </div>
 
@@ -1024,6 +1390,40 @@
     </div>
   </div>
 
+  <!-- Detailed Pinch Gesture Illustration Modal -->
+  <div id="pinchGuideModal" class="overlay">
+    <div class="panel" style="max-width: 680px;">
+      <div class="logo-wrap">
+        <div class="logo-eyebrow">GESTURE RECOGNITION GUIDE</div>
+        <h2 class="logo-title" style="font-size:26px;">엄지+검지 집게 (핀치) 자세 안내</h2>
+        <p class="logo-sub">그림자·얼굴·배경 움직임은 무시하고, 오직 엄지와 검지 끝을 맞댄 모양에만 반응합니다.</p>
+      </div>
+
+      <div class="pinch-svg-wrap" id="modalPinchSvgHost"></div>
+
+      <div class="guide-detail-list">
+        <div class="guide-detail-box">
+          <h4>① 커서 색상으로 즉시 확인</h4>
+          • <strong>회색 점선 커서 (대기)</strong>: 엄지와 검지가 벌어진 상태입니다. 패드 위를 지나가도 오작동하지 않습니다.<br />
+          • <strong>네온 발광 커서 (타격 ON)</strong>: 두 손가락 끝을 맞대는 순간 시안/마젠타/라임 네온으로 밝게 켜지며 타격이 활성화됩니다.
+        </div>
+        <div class="guide-detail-box lime-box">
+          <h4>② 추천 플레이 팁 (2가지 타격법)</h4>
+          • <strong>스치기 타격</strong>: 집게 모양을 유지한 채 날아오는 패드로 손을 스치듯 지나가세요.<br />
+          • <strong>제자리 집기</strong>: 패드 위에 회색 커서를 올린 상태에서 박자에 맞춰 엄지·검지를 탁! 맞대도 타격됩니다.
+        </div>
+      </div>
+
+      <div class="key-guide" style="text-align:left;">
+        <strong>인식률을 높이는 팁:</strong> 카메라에서 <strong>50~80cm</strong> 거리를 두고 손바닥 또는 손날이 화면을 향하게 들어주세요. 양손 동시 인식(최대 2손)을 지원하므로 동시타 노트는 양손 핀치로 치면 정확합니다.
+      </div>
+
+      <div class="btn-row">
+        <button id="btnClosePinchGuide" class="btn btn-primary" type="button">확인 (닫기)</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
@@ -1040,7 +1440,7 @@
 
       const MODE_LABELS = {
         motion: { short: 'MOTION', ko: '움직임 감지' },
-        ai: { short: 'AI HAND', ko: 'AI 손끝 추적' },
+        ai: { short: 'AI PINCH', ko: 'AI 손끝·핀치 추적' },
         touch: { short: 'TOUCH', ko: '터치 전용' }
       };
 
@@ -1055,7 +1455,8 @@
       const MP_WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
       const MP_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
-      const STORAGE_KEY = 'neon_beat_slasher_settings_v1';
+      const STORAGE_KEY = 'neon_beat_slasher_settings_v2';
+      const LEGACY_STORAGE_KEY = 'neon_beat_slasher_settings_v1';
 
       /* =========================================================================
        * DOM REFERENCES
@@ -1087,8 +1488,13 @@
       const calOffsetVal = document.getElementById('calOffsetVal');
       const calDeltaChip = document.getElementById('calDeltaChip');
       const calCamChip = document.getElementById('calCamChip');
+      const calPinchChip = document.getElementById('calPinchChip');
       const btnMetronome = document.getElementById('btnMetronome');
       const btnCalModeCycle = document.getElementById('btnCalModeCycle');
+      const btnCalPinchToggle = document.getElementById('btnCalPinchToggle');
+      const menuPinchGuideCard = document.getElementById('menuPinchGuideCard');
+      const pinchGuideModal = document.getElementById('pinchGuideModal');
+      const calSubText = document.querySelector('#calibrationOverlay .cal-sub');
 
       /* =========================================================================
        * PERSISTENT SETTINGS & GLOBAL STATE
@@ -1096,8 +1502,18 @@
       function loadSettings() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return {};
-          return JSON.parse(raw) || {};
+          if (raw) return JSON.parse(raw) || {};
+          // Migrate offset/sensitivity from v1 while enabling AI Pinch by default
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw) || {};
+            return {
+              diff: legacy.diff,
+              sensitivity: legacy.sensitivity,
+              offsetMs: legacy.offsetMs
+            };
+          }
+          return {};
         } catch {
           return {};
         }
@@ -1106,7 +1522,8 @@
       const saved = loadSettings();
 
       const settings = {
-        mode: ['motion', 'ai', 'touch'].includes(saved.mode) ? saved.mode : 'motion',
+        mode: ['motion', 'ai', 'touch'].includes(saved.mode) ? saved.mode : 'ai',
+        pinchFilter: typeof saved.pinchFilter === 'boolean' ? saved.pinchFilter : true,
         diff: ['easy', 'normal', 'hard'].includes(saved.diff) ? saved.diff : 'easy',
         sensitivity: typeof saved.sensitivity === 'number' ? Math.max(10, Math.min(95, saved.sensitivity)) : 65,
         offsetMs: typeof saved.offsetMs === 'number' ? Math.max(-200, Math.min(200, saved.offsetMs)) : 0
@@ -1240,10 +1657,11 @@
         delegate: 'GPU',
         lastInferMs: 0,
         lastVideoTs: 0,
-        // Track up to 2 hands x 2 landmarks (8: index tip, 9: palm center) = 4 pointers
+        // Track up to 2 hands (pinch midpoint or index+palm pointers)
         pointers: [],
-        trails: new Map(), // key: "handIdx_lmIdx" -> [{x,y,t,color}]
-        insidePad: new Map() // key: "handIdx_lmIdx_padId" -> boolean
+        trails: new Map(), // key -> [{x,y,t,color}]
+        insidePad: new Map(), // key_padId -> boolean
+        pinchedHands: new Map() // handIdx -> boolean (hysteresis state)
       };
 
       function getVideoCoverCrop() {
@@ -1343,10 +1761,36 @@
         aiState.pointers = [];
         aiState.trails.clear();
         aiState.insidePad.clear();
+        aiState.pinchedHands.clear();
+        updatePinchStatusChip();
         for (const p of pads) {
           p.motionPct = 0;
         }
         updateCamChip();
+      }
+
+      function updatePinchStatusChip() {
+        if (settings.mode !== 'ai') {
+          calPinchChip.style.display = 'none';
+          return;
+        }
+        calPinchChip.style.display = 'inline-block';
+        if (!settings.pinchFilter) {
+          calPinchChip.textContent = '필터: 자유 추적';
+          calPinchChip.classList.remove('pinch-on');
+          return;
+        }
+        const pinchPts = aiState.pointers.filter((pt) => pt.isPinchMode);
+        if (pinchPts.length === 0) {
+          calPinchChip.textContent = '핀치: 손 미감지';
+          calPinchChip.classList.remove('pinch-on');
+        } else if (pinchPts.some((pt) => pt.isPinched)) {
+          calPinchChip.textContent = '핀치: ★ 활성 (타격 ON)';
+          calPinchChip.classList.add('pinch-on');
+        } else {
+          calPinchChip.textContent = '핀치: 대기 (손끝 벌림)';
+          calPinchChip.classList.remove('pinch-on');
+        }
       }
 
       async function ensureMediaPipe() {
@@ -1508,66 +1952,154 @@
         const activePointers = [];
         const activeKeys = new Set();
 
+        function projectLandmark(lm) {
+          const vx = lm.x * vw;
+          const vy = lm.y * vh;
+          const nx = (vx - sx) / Math.max(1, sw);
+          const ny = (vy - sy) / Math.max(1, sh);
+          return {
+            x: (1 - nx) * viewW,
+            y: ny * viewH
+          };
+        }
+
         const landmarksList = (result && result.landmarks) ? result.landmarks : [];
-        const TRACKED_INDICES = [8, 9]; // 8: Index fingertip, 9: Palm center (middle MCP)
 
-        for (let h = 0; h < landmarksList.length; h++) {
-          const hand = landmarksList[h];
-          const handColor = h === 0 ? '#00f5ff' : '#ff2bd6';
+        if (settings.pinchFilter) {
+          // Thumb (#4) + Index (#8) Pinch Filter Mode — 100% immune to shadows & open hands
+          for (let h = 0; h < landmarksList.length; h++) {
+            const hand = landmarksList[h];
+            const lm0 = hand[0];
+            const lm4 = hand[4];
+            const lm8 = hand[8];
+            const lm9 = hand[9];
+            if (!lm0 || !lm4 || !lm8 || !lm9) continue;
 
-          for (const lmIdx of TRACKED_INDICES) {
-            const lm = hand[lmIdx];
-            if (!lm) continue;
+            // Aspect-corrected pixel distances normalized by palm length (0->9)
+            const palmPx = Math.hypot((lm0.x - lm9.x) * vw, (lm0.y - lm9.y) * vh);
+            const pinchPx = Math.hypot((lm4.x - lm8.x) * vw, (lm4.y - lm8.y) * vh);
+            const pinchRatio = pinchPx / Math.max(18, palmPx);
 
-            // Project normalized raw video coords -> mirrored cover-cropped viewport coords
-            const vx = lm.x * vw;
-            const vy = lm.y * vh;
-            const nx = (vx - sx) / Math.max(1, sw);
-            const ny = (vy - sy) / Math.max(1, sh);
-            const screenX = (1 - nx) * viewW;
-            const screenY = ny * viewH;
+            // Hysteresis prevents rapid chatter near touch boundary
+            const wasPinched = !!aiState.pinchedHands.get(h);
+            const isPinched = wasPinched ? (pinchRatio <= 0.48) : (pinchRatio <= 0.37);
+            aiState.pinchedHands.set(h, isPinched);
 
-            const key = `${h}_${lmIdx}`;
+            const thumbPt = projectLandmark(lm4);
+            const indexPt = projectLandmark(lm8);
+            const cx = (thumbPt.x + indexPt.x) * 0.5;
+            const cy = (thumbPt.y + indexPt.y) * 0.5;
+
+            const handColor = h === 0 ? '#00f5ff' : '#ff2bd6';
+            const key = `${h}_pinch`;
             activeKeys.add(key);
 
             activePointers.push({
               key,
-              x: screenX,
-              y: screenY,
-              isTip: lmIdx === 8,
-              color: lmIdx === 8 ? handColor : '#aaff00'
+              x: cx,
+              y: cy,
+              thumbX: thumbPt.x,
+              thumbY: thumbPt.y,
+              indexX: indexPt.x,
+              indexY: indexPt.y,
+              isPinchMode: true,
+              isPinched,
+              pinchRatio,
+              color: handColor
             });
 
-            // Maintain glowing cursor trail
-            let trail = aiState.trails.get(key);
-            if (!trail) {
-              trail = [];
-              aiState.trails.set(key, trail);
+            // Only emit glowing neon trail while actively pinched
+            if (isPinched) {
+              let trail = aiState.trails.get(key);
+              if (!trail) {
+                trail = [];
+                aiState.trails.set(key, trail);
+              }
+              trail.push({ x: cx, y: cy, t: nowMs, color: handColor });
+              if (trail.length > 12) trail.shift();
             }
-            trail.push({ x: screenX, y: screenY, t: nowMs, color: lmIdx === 8 ? handColor : '#aaff00' });
-            if (trail.length > 12) trail.shift();
 
-            // Check entry into each of the 4 pads with hysteresis
+            // Supports BOTH: (1) sweeping across pad while pinched, (2) hovering over pad and pinching
             for (let p = 0; p < 4; p++) {
               const pad = pads[p];
-              const dx = screenX - pad.x;
-              const dy = screenY - pad.y;
-              const dist = Math.hypot(dx, dy);
-              const enterRadius = pad.r * 1.08;
-              const exitRadius = pad.r * 1.24;
+              const dist = Math.hypot(cx - pad.x, cy - pad.y);
+              const enterRadius = pad.r * 1.12;
+              const exitRadius = pad.r * 1.26;
               const stateKey = `${key}_${p}`;
-              const wasIn = !!aiState.insidePad.get(stateKey);
+              const wasTriggered = !!aiState.insidePad.get(stateKey);
 
-              if (!wasIn && dist <= enterRadius) {
-                aiState.insidePad.set(stateKey, true);
-                pad.motionPct = 100;
-                if (nowMs - pad.lastTriggerMs >= PAD_COOLDOWN_MS) {
-                  if (currentScreen === 'playing' || currentScreen === 'calibration') {
-                    triggerPadInput(p, 'ai', nowMs);
+              if (isPinched && dist <= enterRadius) {
+                if (!wasTriggered) {
+                  aiState.insidePad.set(stateKey, true);
+                  if (nowMs - pad.lastTriggerMs >= PAD_COOLDOWN_MS) {
+                    if (currentScreen === 'playing' || currentScreen === 'calibration') {
+                      triggerPadInput(p, 'pinch', nowMs);
+                    }
                   }
                 }
-              } else if (wasIn && dist > exitRadius) {
+              } else if (!isPinched || dist > exitRadius) {
                 aiState.insidePad.set(stateKey, false);
+              }
+            }
+          }
+
+          // Clear pinch state for hands that left frame
+          for (const hKey of Array.from(aiState.pinchedHands.keys())) {
+            if (hKey >= landmarksList.length) {
+              aiState.pinchedHands.delete(hKey);
+            }
+          }
+        } else {
+          // Standard free tracking: Index tip (#8) + Palm center (#9)
+          const TRACKED_INDICES = [8, 9];
+          for (let h = 0; h < landmarksList.length; h++) {
+            const hand = landmarksList[h];
+            const handColor = h === 0 ? '#00f5ff' : '#ff2bd6';
+
+            for (const lmIdx of TRACKED_INDICES) {
+              const lm = hand[lmIdx];
+              if (!lm) continue;
+
+              const pt = projectLandmark(lm);
+              const key = `${h}_${lmIdx}`;
+              activeKeys.add(key);
+
+              activePointers.push({
+                key,
+                x: pt.x,
+                y: pt.y,
+                isPinchMode: false,
+                isTip: lmIdx === 8,
+                color: lmIdx === 8 ? handColor : '#aaff00'
+              });
+
+              let trail = aiState.trails.get(key);
+              if (!trail) {
+                trail = [];
+                aiState.trails.set(key, trail);
+              }
+              trail.push({ x: pt.x, y: pt.y, t: nowMs, color: lmIdx === 8 ? handColor : '#aaff00' });
+              if (trail.length > 12) trail.shift();
+
+              for (let p = 0; p < 4; p++) {
+                const pad = pads[p];
+                const dist = Math.hypot(pt.x - pad.x, pt.y - pad.y);
+                const enterRadius = pad.r * 1.08;
+                const exitRadius = pad.r * 1.24;
+                const stateKey = `${key}_${p}`;
+                const wasIn = !!aiState.insidePad.get(stateKey);
+
+                if (!wasIn && dist <= enterRadius) {
+                  aiState.insidePad.set(stateKey, true);
+                  pad.motionPct = 100;
+                  if (nowMs - pad.lastTriggerMs >= PAD_COOLDOWN_MS) {
+                    if (currentScreen === 'playing' || currentScreen === 'calibration') {
+                      triggerPadInput(p, 'ai', nowMs);
+                    }
+                  }
+                } else if (wasIn && dist > exitRadius) {
+                  aiState.insidePad.set(stateKey, false);
+                }
               }
             }
           }
@@ -1588,18 +2120,20 @@
           }
         }
 
-        // Update pad proximity gauge in AI mode so user sees proximity feedback
+        // Update pad proximity gauge so user clearly sees open vs active pinch proximity
         for (let p = 0; p < 4; p++) {
           let bestProx = 0;
           for (const pt of activePointers) {
             const dist = Math.hypot(pt.x - pads[p].x, pt.y - pads[p].y);
-            const prox = Math.max(0, Math.min(100, (1 - (dist - pads[p].r) / (pads[p].r * 1.4)) * 100));
+            const rawProx = Math.max(0, Math.min(100, (1 - (dist - pads[p].r) / (pads[p].r * 1.4)) * 100));
+            const prox = (pt.isPinchMode && !pt.isPinched) ? rawProx * 0.25 : rawProx;
             if (prox > bestProx) bestProx = prox;
           }
           pads[p].motionPct = bestProx;
         }
 
         aiState.pointers = activePointers;
+        updatePinchStatusChip();
       }
 
       /* =========================================================================
@@ -2267,9 +2801,14 @@
             const color = absD <= 60 ? '#00f5ff' : absD <= 110 ? '#aaff00' : '#ffbe0b';
             const sign = deltaMs >= 0 ? '+' : '';
             calDeltaChip.textContent = `타이밍 편차: ${sign}${deltaMs}ms`;
-            spawnPopup(pad.x, pad.y, `${label}`, color, `${sign}${deltaMs}ms`);
+            spawnPopup(pad.x, pad.y - pad.r * 0.78, `${label}`, color, `${sign}${deltaMs}ms`);
           } else {
-            spawnPopup(pad.x, pad.y, `HIT!`, pad.color, source === 'motion' ? `${Math.round(pad.motionPct)}%` : pad.name);
+            const tag = source === 'motion'
+              ? `${Math.round(pad.motionPct)}%`
+              : source === 'pinch'
+                ? 'PINCH!'
+                : pad.name;
+            spawnPopup(pad.x, pad.y - pad.r * 0.78, `HIT!`, pad.color, tag);
           }
           return;
         }
@@ -2385,8 +2924,75 @@
         document.querySelectorAll('.mode-card').forEach((btn) => {
           btn.classList.toggle('selected', btn.dataset.mode === settings.mode);
         });
-        hudMode.textContent = MODE_LABELS[settings.mode].short;
+        hudMode.textContent = settings.mode === 'ai'
+          ? (settings.pinchFilter ? 'AI PINCH' : 'AI FREE')
+          : MODE_LABELS[settings.mode].short;
         btnCalModeCycle.textContent = `모드: ${MODE_LABELS[settings.mode].ko}`;
+
+        // Gesture filter toggles & Pinch guide visual emphasis
+        document.querySelectorAll('.seg-toggle .seg-btn').forEach((btn) => {
+          const isOnBtn = btn.dataset.pinch === 'on';
+          btn.classList.toggle('active', isOnBtn === settings.pinchFilter);
+        });
+
+        btnCalPinchToggle.style.display = settings.mode === 'ai' ? 'inline-block' : 'none';
+        btnCalPinchToggle.textContent = settings.pinchFilter ? '핀치 필터: ON' : '핀치 필터: OFF';
+        btnCalPinchToggle.classList.toggle('btn-primary', settings.pinchFilter);
+        btnCalPinchToggle.classList.toggle('btn-ghost', !settings.pinchFilter);
+
+        if (menuPinchGuideCard) {
+          menuPinchGuideCard.classList.toggle('dimmed', settings.mode !== 'ai' || !settings.pinchFilter);
+        }
+
+        if (calSubText) {
+          if (settings.mode === 'ai' && settings.pinchFilter) {
+            calSubText.textContent = '엄지와 검지 끝을 맞대면 네온 커서가 켜집니다. 패드 위에서 집거나 스쳐서 테스트하세요.';
+          } else if (settings.mode === 'ai') {
+            calSubText.textContent = '양손 검지·손바닥 커서를 4개 패드에 넣어 반응과 드럼 효과음을 확인하세요.';
+          } else if (settings.mode === 'motion') {
+            calSubText.textContent = '4개 패드에 손을 휘둘러 게이지(%), 점등, 드럼 효과음을 확인하세요.';
+          } else {
+            calSubText.textContent = '터치 전용 모드입니다. 4개 패드를 직접 터치하거나 Q/E/A/D 키로 테스트하세요.';
+          }
+        }
+        updatePinchStatusChip();
+      }
+
+      function setPinchFilter(enabled) {
+        settings.pinchFilter = !!enabled;
+        aiState.insidePad.clear();
+        aiState.trails.clear();
+        aiState.pinchedHands.clear();
+        // If user activates Pinch while in another mode, switch smoothly to AI mode
+        if (enabled && settings.mode !== 'ai') {
+          applyControlMode('ai');
+          return;
+        }
+        saveSettings();
+        syncModeUI();
+        showToast(
+          enabled
+            ? '엄지+검지 집게(핀치) 필터 ON — 그림자·배경 무시'
+            : 'AI 자유 추적 모드 — 검지·손바닥 전체 반응',
+          'info',
+          2200
+        );
+      }
+
+      function openPinchGuideModal() {
+        const host = document.getElementById('modalPinchSvgHost');
+        const src = document.getElementById('inlinePinchSvgHost');
+        if (host && src && !host.hasChildNodes()) {
+          // Clone crisp inline SVG with unique gradient IDs to avoid SVG ID collision
+          host.innerHTML = src.innerHTML
+            .replace(/id="pg/g, 'id="pgm')
+            .replace(/url\(#pg/g, 'url(#pgm');
+        }
+        pinchGuideModal.classList.add('active');
+      }
+
+      function closePinchGuideModal() {
+        pinchGuideModal.classList.remove('active');
       }
 
       function syncSongUI() {
@@ -2583,6 +3189,10 @@
       window.addEventListener('keydown', (e) => {
         if (e.repeat) return;
         if (e.code === 'Escape') {
+          if (pinchGuideModal.classList.contains('active')) {
+            closePinchGuideModal();
+            return;
+          }
           if (currentScreen === 'playing') pauseGame();
           else if (currentScreen === 'paused') resumeGame();
           else if (currentScreen === 'calibration') goToMenu();
@@ -2623,10 +3233,29 @@
       document.getElementById('btnCalToMenu').addEventListener('click', goToMenu);
       document.getElementById('btnCalPlay').addEventListener('click', startGame);
 
+      document.querySelectorAll('.seg-toggle .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudio(currentScreen !== 'paused');
+          setPinchFilter(btn.dataset.pinch === 'on');
+        });
+      });
+
+      document.getElementById('btnOpenPinchGuide').addEventListener('click', openPinchGuideModal);
+      document.getElementById('btnCalPinchGuide').addEventListener('click', openPinchGuideModal);
+      document.getElementById('btnClosePinchGuide').addEventListener('click', closePinchGuideModal);
+      pinchGuideModal.addEventListener('click', (e) => {
+        if (e.target === pinchGuideModal) closePinchGuideModal();
+      });
+
+      btnCalPinchToggle.addEventListener('click', () => {
+        ensureAudio();
+        setPinchFilter(!settings.pinchFilter);
+      });
+
       btnMetronome.addEventListener('click', () => toggleMetronome(false));
       btnCalModeCycle.addEventListener('click', () => {
         ensureAudio();
-        const order = ['motion', 'ai', 'touch'];
+        const order = ['ai', 'motion', 'touch'];
         const next = order[(order.indexOf(settings.mode) + 1) % order.length];
         applyControlMode(next);
       });
@@ -2996,19 +3625,80 @@
         }
         ctx.restore();
 
-        // Active hand cursor orbs (index tip + palm center)
+        // Active hand cursor orbs (Pinch state feedback vs Free tracking)
         for (const pt of aiState.pointers) {
           ctx.save();
-          ctx.shadowColor = pt.color;
-          ctx.shadowBlur = 18;
-          ctx.strokeStyle = '#ffffff';
-          ctx.fillStyle = pt.color;
-          ctx.lineWidth = 2.5;
-          const r = pt.isTip ? 12 : 9;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
+          if (pt.isPinchMode) {
+            if (pt.isPinched) {
+              // ACTIVE PINCH: Bright neon aura + lime/cyan contact target
+              ctx.shadowColor = pt.color;
+              ctx.shadowBlur = 24;
+              ctx.strokeStyle = '#aaff00';
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 19, 0, Math.PI * 2);
+              ctx.stroke();
+
+              ctx.fillStyle = pt.color;
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 10, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.shadowBlur = 0;
+              ctx.font = '900 10px ui-monospace, monospace';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#aaff00';
+              ctx.fillText('PINCH ON', pt.x, pt.y - 25);
+            } else {
+              // INACTIVE OPEN FINGERS: Dim gray dashed caliper + aiming reticle (judgment OFF)
+              ctx.strokeStyle = 'rgba(165, 182, 212, 0.52)';
+              ctx.lineWidth = 1.6;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.moveTo(pt.thumbX, pt.thumbY);
+              ctx.lineTo(pt.indexX, pt.indexY);
+              ctx.stroke();
+
+              // Gray dashed aiming reticle at midpoint
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 15, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              // Faint hollow markers at thumb (#4) & index (#8)
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+              ctx.strokeStyle = 'rgba(186, 202, 228, 0.68)';
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.arc(pt.thumbX, pt.thumbY, 5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(pt.indexX, pt.indexY, 5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.font = '700 10px ui-monospace, monospace';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = 'rgba(180, 196, 224, 0.72)';
+              ctx.fillText('대기', pt.x, pt.y - 20);
+            }
+          } else {
+            ctx.shadowColor = pt.color;
+            ctx.shadowBlur = 18;
+            ctx.strokeStyle = '#ffffff';
+            ctx.fillStyle = pt.color;
+            ctx.lineWidth = 2.5;
+            const r = pt.isTip ? 12 : 9;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
           ctx.restore();
         }
       }
